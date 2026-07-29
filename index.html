@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>假如穿越回古代，你的专业能让你活成什么样</title>
+<style>
+  :root{
+    --bg1:#1c1410; --bg2:#2a1d12; --bg3:#3a2a1a;
+    --text:#f3e9d6; --muted:#c2ad8c;
+    --gold:#d8b25a; --gold-soft:#e6c878; --gold-deep:#b5893a;
+    --cinnabar:#b5483a;
+    --card:rgba(46,33,20,0.55);
+    --line:rgba(216,178,90,0.34);
+    --good:#9fc7a0;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{min-height:100%;}
+  body{
+    margin:0; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",serif;
+    color:var(--text);
+    background:radial-gradient(120% 90% at 50% 0%, var(--bg3) 0%, var(--bg2) 45%, var(--bg1) 100%);
+    background-attachment:fixed;
+    line-height:1.75; padding:18px 14px 56px;
+  }
+  .deco{position:fixed; inset:0; overflow:hidden; z-index:-1; pointer-events:none;}
+  .cloud{position:absolute; color:rgba(216,178,90,.10); font-size:120px; animation:drift 26s linear infinite;}
+  @keyframes drift{0%{transform:translateX(-30%);}100%{transform:translateX(130%);}}
+  .wrap{max-width:540px; margin:0 auto;}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:18px;
+    padding:22px 18px; box-shadow:0 10px 34px rgba(0,0,0,.5); backdrop-filter:blur(5px);}
+  .center{text-align:center;}
+  .seal{display:inline-block; font-size:40px; margin-bottom:6px; filter:drop-shadow(0 2px 6px rgba(181,72,58,.6));}
+  h1{font-size:25px; margin:6px 0 4px; letter-spacing:2px; font-weight:700;}
+  .sub{color:var(--muted); font-size:14px; margin:0 0 14px;}
+  .pill{display:inline-block; background:linear-gradient(135deg,var(--gold-soft),var(--gold-deep)); color:#2a1c08;
+    font-size:12px; padding:3px 11px; border-radius:999px; margin:3px 3px 0;}
+  .opt{display:block; width:100%; text-align:left; border:1.5px solid var(--line); background:rgba(58,42,26,.4);
+    color:var(--text); border-radius:14px; padding:13px 15px; margin:10px 0; font-size:15.5px; cursor:pointer;
+    transition:.18s; font-family:inherit;}
+  .opt:active{transform:scale(.99);}
+  .opt.sel{border-color:var(--gold); background:linear-gradient(135deg,rgba(230,200,120,.4),rgba(216,178,90,.2)); box-shadow:0 4px 14px rgba(216,178,90,.3); font-weight:600;}
+  .fill{width:100%; border:1.5px solid var(--line); background:rgba(58,42,26,.4); color:var(--text);
+    border-radius:14px; padding:13px 15px; margin:10px 0; font-size:15.5px; font-family:inherit; resize:vertical;}
+  .fill:focus{outline:none; border-color:var(--gold);}
+  .hint{font-size:13px; color:var(--muted); margin:2px 2px 4px;}
+  .qnum{color:var(--gold); font-size:13px; font-weight:700; letter-spacing:1px;}
+  .qt{font-size:18px; font-weight:700; margin:4px 0 14px;}
+  .prog{height:8px; background:rgba(216,178,90,.18); border-radius:999px; overflow:hidden; margin:4px 0 16px;}
+  .prog>i{display:block; height:100%; background:linear-gradient(90deg,var(--gold-soft),var(--gold-deep)); width:0; transition:.3s;}
+  .nav-row{display:flex; align-items:center; justify-content:center; gap:16px; margin-top:18px;}
+  .nav-circle{width:54px; height:54px; border-radius:50%; border:2px solid var(--gold);
+    background:rgba(58,42,26,.5); color:var(--gold); font-size:30px; line-height:1; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; transition:.18s; font-family:inherit;}
+  .nav-circle:active{transform:scale(.94);}
+  .nav-circle:disabled{opacity:.32; cursor:default; border-color:var(--line); color:var(--muted);}
+  .nav-hint{font-size:13px; color:var(--muted); min-width:130px; text-align:center;}
+  .btn{display:inline-block; border:none; cursor:pointer; font-family:inherit;
+    background:linear-gradient(135deg,var(--gold-soft),var(--gold-deep)); color:#2a1c08; font-weight:700;
+    padding:14px 30px; border-radius:999px; font-size:17px; box-shadow:0 8px 22px rgba(181,140,60,.4); transition:.18s;}
+  .btn:active{transform:scale(.97);}
+  .btn.view-result{display:block; width:100%; max-width:340px; margin:20px auto 0; font-size:18px; animation:vp 1.6s ease-in-out infinite;}
+  @keyframes vp{0%,100%{box-shadow:0 8px 22px rgba(181,140,60,.4);}50%{box-shadow:0 8px 34px rgba(230,200,120,.75);}}
+  .hide{display:none;}
+  .tag{display:inline-block; background:linear-gradient(135deg,var(--gold-soft),var(--gold-deep)); color:#2a1c08;
+    font-size:13px; padding:4px 13px; border-radius:999px; margin-top:8px;}
+  .sign{font-size:16px; color:var(--gold); font-style:italic; margin:10px 0 4px; font-weight:600;}
+  .sim{font-size:13px; color:var(--muted);}
+  .sec{padding:13px 0; border-top:1px dashed var(--line);}
+  .sec h3{font-size:15.5px; margin:0 0 6px; color:var(--gold); display:flex; align-items:center; gap:6px;}
+  .sec p{margin:0; font-size:14.5px; color:#ece0c8; line-height:1.95;}
+  .sec.presult{background:linear-gradient(135deg,rgba(181,72,58,.26),rgba(216,178,90,.12)); border:1.5px solid var(--cinnabar); border-radius:16px; padding:15px 14px;}
+  .sec.presult h3{color:#f0b8a8;}
+  .sec.wresult{background:linear-gradient(135deg,rgba(159,199,160,.22),rgba(120,180,140,.10)); border:1.5px solid rgba(159,199,160,.55); border-radius:16px; padding:15px 14px;}
+  .sec.wresult h3{color:#bfe6c0;}
+  .sec.presult p,.sec.wresult p{color:#f6ecd6;}
+  .foot{text-align:center; color:var(--muted); font-size:12px; margin-top:18px;}
+  .share{margin-top:16px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;}
+  .cr{position:fixed; left:0; right:0; bottom:0; text-align:center; color:var(--muted); font-size:13px; letter-spacing:1px; padding:9px 0; background:rgba(28,20,16,.82); backdrop-filter:blur(4px); z-index:5;}
+</style>
+</head>
+<body>
+<div class="deco" id="deco"></div>
+<div class="wrap">
+
+  <!-- 封面 -->
+  <section id="intro" class="card center">
+    <div class="seal">🏮</div>
+    <h1>假如穿越回古代</h1>
+    <p class="sub">你现在的专业，够你活下去吗？</p>
+    <div>
+      <span class="pill">匠作</span><span class="pill">商道</span><span class="pill">杏林</span>
+      <span class="pill">翰墨</span><span class="pill">田舍</span><span class="pill">经世</span>
+    </div>
+    <p class="sub" style="margin-top:14px;">带上你现在的本事穿回古代，<br>看看你会成了哪路人——<br>穿什么、吃什么、住哪、怎么赚钱、<br>会不会创业翻身，全给你算明白。</p>
+    <button class="btn" id="startBtn">测一测 →</button>
+    <p class="foot">约 3 分钟 · 含 1 道填空 · 结果可截图保存</p>
+  </section>
+
+  <!-- 答题 -->
+  <section id="quiz" class="card hide">
+    <div class="qnum" id="qnum">第 1 题</div>
+    <div class="qt" id="qt"></div>
+    <div class="prog"><i id="progbar"></i></div>
+    <div id="opts"></div>
+    <div class="nav-row">
+      <button class="nav-circle" id="navLeft" aria-label="上一题">‹</button>
+      <div class="nav-hint" id="navHint">填好 / 选一项继续</div>
+      <button class="nav-circle" id="navRight" aria-label="下一题">›</button>
+    </div>
+    <button class="btn view-result" id="resultBtn" style="display:none;">查看结果 →</button>
+  </section>
+
+  <!-- 结果 -->
+  <section id="result" class="card hide"></section>
+
+</div>
+
+<footer class="cr">原创出品 © 小船</footer>
+
+<script>
+const TYPES = {"JIANG": {"key": "JIANG", "name": "匠作流", "sign": "一双能造东西的手，到哪朝都是硬通货。", "role": "穿越过去，你的现代手艺直接变成「匠籍」里的硬通货——铁匠、木匠、器械匠、裁缝、厨子，都是州县城里抢着要的人。你不是读书人，但你有一双古代最缺的「能造的手」。落了匠籍，你就是被需要的人。", "clothes": "粗布短打、皮围裙，手上带茧。别嫌寒碜——匠人穿得实在，街坊反而敬你三分，因为你修的东西别人修不了。朱砂腰牌一挂，谁都知道你是正经匠人。", "food": "早上一碗热粥配咸菜，晌午东家管顿荤腥。手艺人的肚子饿不着，逢年过节还有人送肉来，就为请你顺手打件家什。手艺换饭，最踏实。", "live": "城厢一间带作坊的厢房最合适，前店后厂。选址挨着集市或码头，活儿不断。别住深宅，你脏手脏脚，宽敞通风、离水源近最重要。", "move": "步行串活儿，远了雇辆骡车运料。手里的工具箱比什么都不值钱——那是你的命根子，睡觉都抱着。路熟了，整座城都是你的工地。", "earn": "按件计酬＋上门打活。一把铁器、一件家具、一身衣裳，都是现钱到手。攒够本钱可收徒开作，工钱翻几番。古代匠人纳税轻，赚的多是净的。", "start": "落地先去县衙报个匠籍、找个老匠人搭把手，三天内就能接活。先把一身本事亮出来，口碑一传，活儿自己找上门。别先想发财，先让一条街知道你手艺硬。", "venture": "你最容易成「一坊之主」：开作坊、带徒弟、接官造。古代匠籍地位虽不算顶高，但手艺人饿不死、还被人求，是穿越者里最稳的营生。若赶上大工程或战乱，懂机械结构的你更是抢手货。", "trap": "别恃技而骄、偷工减料——古代匠籍连坐，一件坏事能砸了全坊；也别死守老法子不肯学本地手艺，入乡随俗、把现代思路化进老活儿里才吃得开。", "day1": "落地第一件事：找县衙落匠籍、置办趁手工具；当天就能接个小活儿换顿饱饭。先活下来、立住脚，再图别的。"}, "SHANG": {"key": "SHANG", "name": "商道流", "sign": "懂人心、通门路，没本钱也能空手套白狼。", "role": "你穿越过去干的是「行商坐贾」——倒腾物资、盘个铺面、做中间人。古代物流慢、信息差大，而你脑子里装的是现代的商业脑子：哪里缺什么、什么能溢价、怎么拢人脉。你不一定动手，但你最会「让东西和钱转起来」。", "clothes": "绸衫长袍、折扇一摇，看着就是体面人。商人重排场，一身干净利落，谈生意人家才信你。腰间挂个算盘坠子，既是招牌也是护身。", "food": "酒楼雅间是常客，一桌席面能谈成一笔买卖。你吃的是「信息饭」——谁家的货、哪里的价，饭桌上全听来了。应酬多，嘴要稳，胃要扛。", "live": "城中心一处带铺面的院落最合适，楼下做生意、楼上住家。选在码头、驿站、集市三角地带，人流物流都沾边。院子要能囤货，安全要托底。", "move": "远行走骡马大车，近处雇脚夫。你本人少跑腿、多动脑，信和账本随身带。江湖险，银钱分几处藏，伙计要知根知底。", "earn": "低买高卖、抽佣中介、囤货待涨，路子最活。一双眼睛盯价差，一本账本算清楚，本钱滚得快。古代重农抑商，但真会做的，富可敌小县。", "start": "落地先摸清本地的缺货和溢价：粮、盐、布、药，哪样紧就倒腾哪样。先小本试水、攒信誉，再盘铺面。嘴巴甜、账本清，不出半月就有回头客。", "venture": "你最容易成「一方巨贾」：开商号、通水路、做牙行。古代信息差就是印钞机，你这套现代商业逻辑放过去，碾压本地老掌柜。若打通了漕运或边贸，便是富甲一方。", "trap": "别贪快、别赌太大——古代没有破产保护，一次翻船全家完；也别露富招嫉，商人在世道不稳时最易被盯上。财不露白、官商两路都留余地。", "day1": "落地第一件事：上街把物价、缺货、集市方位摸个底；当天就能做一桩小倒腾赚第一文钱。先活下来、攒本钱，再图铺面与字号。"}, "XING": {"key": "XING", "name": "杏林流", "sign": "会照顾人、懂安抚，到哪都是被供着的人。", "role": "你穿越过去走的是「杏林」与「调和」一路——行医、照护、接生、安抚人心。古代缺医少药、瘟疫频仍，而你哪怕只懂点现代卫生常识，都能救一大片人。你不是最富的，却是最被感激、最被护着的那个。", "clothes": "素净布衣、干净围裙，发间一支木簪。医者重洁净，一身清爽人家才敢把命交你。药囊随身，艾草香囊一挂，既是本职也是体面。", "food": "病患家属酬谢的吃食不断，鸡汤米粥轮着来。你吃的是「人心饭」——救回一个人，一家人记你一辈子。饮食清淡为好，自己身子要顾住。", "live": "街口一间带诊室的小院最合适，前堂问诊、后堂歇息。选在人口稠密处，但要通风向阳、离水源近。药圃要有一块，常用药自己种。", "move": "多半步行出诊，远村雇牛车。药箱比命重，雨天雪天也得出门。你走动的是人情，十里八乡都认得这位「善人」。", "earn": "问诊酬金＋接生谢礼＋照护月钱，细水长流。穷的给口饭也治，富的多收些，两头都落好。古代大夫地位高，口碑一立，衣食无忧。", "start": "落地先把现代卫生习惯用起来：煮水、洗手、隔离、通风，光这一套就能压下时疫。先治几个见效的，名声传开，官府乡绅都来请。", "venture": "你最容易成「一方良医」或「慈善坐堂」：开医馆、带徒弟、管族里照护。世道越乱病越多，你这类人越金贵。若赶上大疫，你便是活菩萨，连官府都要倚重。", "trap": "别逞能治不了的硬治——古代没抗生素，误诊一条命、砸一家名；也别太菩萨心肠把自己耗干，先顾己再救人，才救得长。", "day1": "落地第一件事：找口干净水源、煮开第一锅水，顺手帮邻里处理个小伤小病立信；当天就有人记住你这位「会治病的好人」。"}, "HANMO": {"key": "HANMO", "name": "翰墨流", "sign": "一笔好字、一套道理，能做官座上宾。", "role": "你穿越过去是「士」——先生、幕僚、讼师、书记。古代识字的人凤毛麟角，你只要会写会算会讲理，就能给官家当幕宾、给商号管账、给乡里写状子。你靠的是「笔头和脑子」，是穿过去最容易挤进上层的人。", "clothes": "长衫玉带、折扇轻摇，一身书卷气。文人重仪表，干净齐整人家才信你肚里有墨。怀里揣方砚、袖中藏笔，随时随地能写能算。", "food": "东家宴请、学子贽礼，吃喝不愁。你吃的是「笔墨饭」——写一副对、拟一封书、断一桩案，席面就来了。酒要少沾，脑子得清醒。", "live": "城中文风盛处赁一小院，书房朝南、藏书几架。挨着书院、衙门或大户最近便。院子不必大，要静、要亮、要能待客。", "move": "步行或雇轿，远行乘船走水路最稳。书箱随身，沿途还能课徒赚盘缠。你走动的是声名，名气到了，路自然通。", "earn": "束脩（学费）＋润笔（代写）＋幕酬（当参谋），清贵又稳。一手好字、一套策论，便是饭碗。古代尊师重道，先生这碗饭，体面又长久。", "start": "落地先亮出识字断文本事：给乡里写家书、拟契约、教蒙童，三五天就能站稳。再寻个官宦或商号当幕宾，从此吃穿不愁、说话有分量。", "venture": "你最容易成「一方名士」或「幕后智囊」：开私塾、入幕府、做讼师。乱世缺谋士，你这套现代视野加古法文墨，最易被权贵奉为上宾。若机缘好，寒门也能攀上功名。", "trap": "别恃才傲物得罪权贵——古代一句话能要命；也别只会纸上谈兵，落了地、办成事才有人捧。笔杆子要硬，也别忘了人情世故。", "day1": "落地第一件事：研墨提笔，先帮人写几封家书、拟两张契约立名；当天就有人尊你一声「先生」，饭桌上有你一席。"}, "TIAN": {"key": "TIAN", "name": "田舍流", "sign": "肯下地、耐得住，饥荒年里你最沉得住气。", "role": "你穿越过去是「田舍郎」——种地、养殖、靠天吃饭也靠手吃饭。古代十人九农，你是其中最懂「怎么让地多打粮」的那个。现代种养常识放过去，便是产量碾压同村的本事。你不显眼，却最扛得住世道起伏。", "clothes": "短褐草鞋、斗笠蓑衣，一身泥土气。农人重实诚，晒得黑、手有茧，邻里才认你是自家人。腰间挂把镰、兜里揣几粒良种，比什么首饰都金贵。", "food": "自家的米面菜肉，吃得最安稳。丰年囤粮、荒年有储，别人揭不开锅时你灶头还冒着烟。粗茶淡饭养人，比山珍海味扛饿。", "live": "村口几亩薄田带一处草房最合适，房前屋后种瓜点豆。选水土肥、近水渠的地，邻里和睦比风水重要。院子要能堆农具、圈禽畜。", "move": "两脚走路、牛车运粮，出远门少。你守着一方地，脚步最稳。农具农种随身，到哪都能开荒。你走动的是节气，不慌不忙。", "earn": "粮、菜、禽、蛋，样样能换钱换粮。懂轮作、会积肥、防病害，亩产高出邻居一截，余粮就是积蓄。古代土地是根本，有地便有根。", "start": "落地先开荒、选肥田、留良种，把现代种养法用上：堆肥、轮作、防虫。头一年就比旁人多收几成，粮仓满了，底气就足了。", "venture": "你最容易成「殷实农户」或「乡里粮头」：拓田产、带佃户、管族里公仓。乱世粮贵如金，手里握粮的人，连兵匪都要客气三分。若置下连片田产，便是安稳一方的小财主。", "trap": "别只埋头种地不抬头看天——赋税、徭役、兵祸一来，地多反成累；也别把余粮全押一处，分仓、结邻、留后路，才扛得过荒年与世乱。", "day1": "落地第一件事：找块肥田、开荒下种，顺手把现代积肥防虫的法子用上；当年就能比邻居多收几斗，先有粮、心不慌。"}, "JING": {"key": "JING", "name": "经世流", "sign": "看得清大势、稳得住局面，乱世最缺你这种人。", "role": "你穿越过去走的是「经世」一路——懂治理、会组织、能稳住局面。古代最缺的不是读书人，而是能把一县一乡、甚至一支队伍理顺的人。你脑子里有现代的组织、制度、应急常识，放到缺秩序的世道里，便是人人争抢的「定海神针」。", "clothes": "圆领公服或劲装 depending 路况，干净利落、不露怯。治理者重威仪也重实用，一身利落人家才听你调度。令牌腰牌一挂，说话有人应。", "food": "公廨供膳或部属供奉，饥饱无忧。你吃的是「安顿饭」——把一地安顿好，自然有人管你吃喝。饭桌上多听少说，信息比佳肴金贵。", "live": "衙署、堡寨或营地一处能议事能容人的院子最合适。选在地势要害、资源可控处。住处不贪奢华，要安全、要能快速调度人马。", "move": "马匹代步、舟车并用，远行讲究效率。你本人少涉险、多运筹，信使探马替你跑。案头地图与簿册，是你最值钱的行李。", "earn": "俸禄、赏功、屯田自养，路子最「大」。会安顿人的人，乱世被奉为上宾，太平被纳入体制。你赚的不是小钱，是一方安稳与话语权。", "start": "落地先显出「能稳住事」的本事：理户籍、平争端、备仓储、立规矩。哪怕从保一方乡里做起，三两桩事办漂亮，上面自然来请。", "venture": "你最容易成「一方能吏」或「乱世豪帅」：入幕府、领乡勇、理民政。世道越不稳，越缺能定盘子的人。你这套现代治理与应急思路，放过去便是降维打击，寒门亦能掌一方权柄。", "trap": "别功高震主、抢了上头的风头——古代最忌「能吏犯上」；也别理想太大落地太急，先在小处立信、再图大局，步子稳才走得远。", "day1": "落地第一件事：先把身边一团乱理顺——理清人手、备好应急、立几条简明规矩；当天就能让人觉得「这人靠得住」，第一步就站住了。"}};
+const QUESTIONS = [{"q": "穿越前，你最拿手的一件事 / 你学的是什么专业、做什么工作？（请打字填写，没上过大学也照实写）", "fill": true, "hint": "例：程序员 / 护士 / 厨师 / 做生意 / 种地 / 当老师 / 公务员……照实填，这题决定你穿越后最对口的身份"}, {"q": "你最受不了哪种日子？", "opts": [{"t": "孤零零、没人搭理", "v": "XING"}, {"t": "被管束、没自主权", "v": "SHANG"}, {"t": "颠沛流离、朝不保夕", "v": "JING"}]}, {"q": "别人最常夸你什么？", "opts": [{"t": "手巧、能修能造", "v": "JIANG"}, {"t": "脑子活、会来事", "v": "SHANG"}, {"t": "心细、会照顾人", "v": "XING"}]}, {"q": "手头有笔闲钱，你先……", "opts": [{"t": "置几亩地，踏实过", "v": "TIAN"}, {"t": "买工具、练手艺", "v": "JIANG"}, {"t": "盘个铺面做买卖", "v": "SHANG"}]}, {"q": "你更想被人叫……", "opts": [{"t": "先生 / 师傅", "v": "HANMO"}, {"t": "东家 / 掌柜", "v": "SHANG"}, {"t": "匠人 / 把式", "v": "JIANG"}]}, {"q": "遇到难题，你习惯……", "opts": [{"t": "先看天时地利，别硬扛", "v": "JING"}, {"t": "拆开慢慢琢磨", "v": "JIANG"}, {"t": "找人打听门路", "v": "SHANG"}]}, {"q": "你觉得自己哪样最值钱？", "opts": [{"t": "一张嘴、一套人脉", "v": "SHANG"}, {"t": "一双手、一身本事", "v": "JIANG"}, {"t": "吃苦耐劳的身子骨", "v": "TIAN"}]}, {"q": "在古代，你最想拥有……", "opts": [{"t": "安稳有地的日子", "v": "TIAN"}, {"t": "受人尊敬的先生名号", "v": "HANMO"}, {"t": "红火的家业和伙计", "v": "SHANG"}, {"t": "逢凶化吉、稳得住的运气", "v": "JING"}]}, {"q": "平时闲下来，你更爱……", "opts": [{"t": "捣鼓东西、动手做", "v": "JIANG"}, {"t": "读书写字、琢磨道理", "v": "HANMO"}, {"t": "串门走动、张罗事", "v": "SHANG"}]}, {"q": "若必须挑一门营生，你选……", "opts": [{"t": "买卖营生（行商坐贾）", "v": "SHANG"}, {"t": "治病救人、照料旁人", "v": "XING"}, {"t": "手艺活（铁匠木匠裁缝…）", "v": "JIANG"}]}];
+const SCHOOLS = ["JIANG", "SHANG", "XING", "HANMO", "TIAN", "JING"];
+const PROF_MAP = [["JIANG", ["工", "匠", "机械", "工程", "程序", "it", "电子", "维修", "建筑", "木", "金", "焊", "汽修", "厨", "裁缝", "美甲", "理发", "产品", "工业", "制造", "设计", "修理", "电工"]], ["SHANG", ["商", "贸", "销", "市场", "运营", "管理", "金融", "经济", "会计", "卖", "采购", "创业", "老板", "中介", "电商", "生意", "销售", "店"]], ["XING", ["医", "护", "药", "卫", "养", "心理", "咨", "幼", "社工", "护理", "健康", "营养", "康复"]], ["HANMO", ["文", "写", "编", "记", "法", "律", "史", "语", "老", "师", "研究", "学术", "出版", "新闻", "翻译", "书", "教", "讼"]], ["TIAN", ["农", "林", "牧", "渔", "种", "养", "畜", "地质", "园", "耕", "植"]], ["JING", ["政", "公务", "行政", "军", "警", "外交", "组织", "干", "部", "体制"]]];
+
+
+let cur=0, ans=[], profession="", pending=false, advTimer=null;
+const $=id=>document.getElementById(id);
+
+function matchProf(text){
+  const t=text.toLowerCase();
+  for(const [school, kws] of PROF_MAP){
+    for(const kw of kws){ if(t.indexOf(kw.toLowerCase())>=0) return school; }
+  }
+  return null;
+}
+
+function start(){
+  $('intro').classList.add('hide');
+  $('result').classList.add('hide');
+  $('quiz').classList.remove('hide');
+  cur=0; ans=[]; profession=""; pending=false;
+  renderQ();
+}
+function renderQ(){
+  const qq=QUESTIONS[cur];
+  $('qnum').textContent='第 '+(cur+1)+' / '+QUESTIONS.length+' 题';
+  $('qt').textContent=qq.q;
+  $('progbar').style.width=Math.round(cur/QUESTIONS.length*100)+'%';
+  const box=$('opts'); box.innerHTML='';
+  if(qq.fill){
+    const ta=document.createElement('textarea');
+    ta.className='fill'; ta.rows=3; ta.placeholder='在这里打字填写…';
+    ta.value=(ans[cur]&&ans[cur].fill)||"";
+    ta.oninput=()=>{ ans[cur]={fill:ta.value}; updateNav(); };
+    box.appendChild(ta);
+    const h=document.createElement('div'); h.className='hint'; h.textContent=qq.hint||'';
+    box.appendChild(h);
+  }else{
+    qq.opts.forEach((o,i)=>{
+      const b=document.createElement('button');
+      b.className='opt'+(ans[cur]&&ans[cur].i===i?' sel':'');
+      b.textContent=o.t;
+      b.onclick=()=>choose(i);
+      box.appendChild(b);
+    });
+  }
+  updateNav();
+}
+function choose(i){
+  ans[cur]={i:i, v:QUESTIONS[cur].opts[i].v};
+  const opts=$('opts').children;
+  for(let k=0;k<opts.length;k++) opts[k].classList.toggle('sel', k===i);
+  const last=(cur===QUESTIONS.length-1);
+  const right=$('navRight'), rbtn=$('resultBtn');
+  if(last){
+    if(advTimer){clearTimeout(advTimer);advTimer=null;}
+    right.style.display='none';
+    $('navHint').textContent='已选 · 点击下方「查看结果」'; rbtn.style.display='block';
+  }else{
+    right.style.display=''; right.textContent='›'; right.setAttribute('aria-label','下一题');
+    right.disabled=!(ans[cur]); rbtn.style.display='none';
+    $('navHint').textContent=ans[cur]?'已选 · 自动进入下一题':'选一项继续';
+  }
+}
+function updateNav(){
+  const last=(cur===QUESTIONS.length-1);
+  const left=$('navLeft'), right=$('navRight'), rbtn=$('resultBtn');
+  left.disabled=(cur===0);
+  const done=!!(ans[cur]&&(ans[cur].v!==undefined||(ans[cur].fill&&ans[cur].fill.trim())));
+  if(last){
+    right.style.display='none';
+    if(done){ $('navHint').textContent='已填/选 · 点击下方「查看结果」'; rbtn.style.display='block'; }
+    else { $('navHint').textContent='填好或选一项，完成后查看结果'; rbtn.style.display='none'; }
+  }else{
+    right.style.display=''; right.textContent='›'; right.setAttribute('aria-label','下一题');
+    right.disabled=!done; rbtn.style.display='none';
+    $('navHint').textContent=done?'已填/选 · 自动进入下一题':'填好或选一项继续';
+  }
+}
+function prevQ(){ if(cur>0){cur--; renderQ();} }
+function next(){ if(cur<QUESTIONS.length-1){cur++; renderQ();} }
+function finish(){ renderResult(); }
+function compute(){
+  const sc={}; SCHOOLS.forEach(k=>sc[k]=0);
+  ans.forEach(a=>{ if(a&&a.v&&sc[a.v]!==undefined) sc[a.v]++; });
+  let profSchool=null;
+  const prof=(ans[0]&&ans[0].fill)?ans[0].fill:"";
+  if(prof && prof.trim()){ profSchool=matchProf(prof); if(profSchool) sc[profSchool]+=1; }
+  const sorted=SCHOOLS.slice().sort((a,b)=>sc[b]-sc[a]);
+  return {primary:sorted[0], sc:sc, prof:prof.trim(), profSchool:profSchool};
+}
+function renderResult(){
+  const r=compute();
+  const t=TYPES[r.primary];
+  let profLine="";
+  if(r.prof){
+    profLine = r.profSchool && r.profSchool===r.primary
+      ? '你填的「'+r.prof+'」正对上'+t.name+'的路子，穿越过去简直无缝衔接。'
+      : '你填的「'+r.prof+'」未必直接对口，但底子能借上'+t.name+'的劲儿，照样活得不赖。';
+  }else{
+    profLine='这题你空着没填，没关系——下面按你其余的选择来算，照样准。';
+  }
+  let html='';
+  html+='<div class="center"><div class="seal">🏮</div>';
+  html+='<div class="qnum">你的古代生存流派</div>';
+  html+='<h1 style="font-size:30px;margin:4px 0;letter-spacing:2px;">'+t.name+'</h1>';
+  html+='<span class="tag">'+t.key+' · '+t.name+'</span>';
+  html+='<div class="sign">「'+t.sign+'」</div>';
+  html+='<div class="sim">设身处地替你想了一遍：穿什么、吃什么、住哪、怎么赚钱、会不会翻身</div></div>';
+  html+='<div class="sec"><h3>🪪 你的穿越身份</h3><p>'+t.role+'</p></div>';
+  html+='<div class="sec"><h3>✍️ 关于你填的那行</h3><p>'+profLine+'</p></div>';
+  html+='<div class="sec"><h3>👘 穿什么</h3><p>'+t.clothes+'</p></div>';
+  html+='<div class="sec"><h3>🍚 吃什么</h3><p>'+t.food+'</p></div>';
+  html+='<div class="sec"><h3>🏡 住哪儿</h3><p>'+t.live+'</p></div>';
+  html+='<div class="sec"><h3>🐎 怎么出行</h3><p>'+t.move+'</p></div>';
+  html+='<div class="sec presult"><h3>💰 怎么生存赚钱</h3><p>'+t.earn+'</p></div>';
+  html+='<div class="sec"><h3>🚀 落地第一步</h3><p>'+t.start+'</p></div>';
+  html+='<div class="sec"><h3>🏯 创业 / 翻身前景</h3><p>'+t.venture+'</p></div>';
+  html+='<div class="sec wresult"><h3>⚠️ 最容易栽的坑</h3><p>'+t.trap+'</p></div>';
+  html+='<div class="sec"><h3>🌅 穿越第一天，你该干啥</h3><p>'+t.day1+'</p></div>';
+  html+='<div class="share"><button class="btn" onclick="start()">重新测算</button></div>';
+  html+='<p class="foot">本测试为娱乐与脑洞参考，穿越有风险，专业放心上 🏮</p>';
+  $('result').innerHTML=html;
+  $('quiz').classList.add('hide');
+  $('result').classList.remove('hide');
+  $('result').scrollIntoView({behavior:'smooth', block:'start'});
+}
+(function(){
+  const d=$('deco');
+  const marks=['☁','☁','❀','☁','❀'];
+  for(let i=0;i<5;i++){
+    const c=document.createElement('div'); c.className='cloud';
+    c.textContent=marks[i]; c.style.top=(8+i*16)+'%';
+    c.style.animationDelay=(i*5)+'s'; c.style.fontSize=(90+Math.random()*70)+'px';
+    d.appendChild(c);
+  }
+  for(let i=0;i<3;i++){
+    const m=document.createElement('div'); m.className='cloud';
+    m.textContent='🌕'; m.style.top=(12+i*22)+'%';
+    m.style.animationDuration='40s'; m.style.animationDelay=(i*9)+'s';
+    m.style.fontSize=(40+Math.random()*30)+'px';
+    d.appendChild(m);
+  }
+})();
+$('startBtn').onclick=start;
+$('navLeft').onclick=prevQ;
+$('navRight').onclick=()=>{ const done=!!(ans[cur]&&(ans[cur].v!==undefined||(ans[cur].fill&&ans[cur].fill.trim()))); if(done){ if(cur===QUESTIONS.length-1) finish(); else next(); } };
+$('resultBtn').onclick=showResult;
+function showResult(){
+  const rbtn=$('resultBtn');
+  rbtn.disabled=true; rbtn.textContent='正在推演你的古代人生…';
+  setTimeout(()=>{ rbtn.disabled=false; rbtn.textContent='查看结果 →'; finish(); }, 750);
+}
+</script>
+</body>
+</html>
