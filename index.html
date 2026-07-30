@@ -188,6 +188,8 @@ function choose(i){
     right.style.display=''; right.textContent='›'; right.setAttribute('aria-label','下一题');
     right.disabled=!(ans[cur]); rbtn.style.display='none';
     $('navHint').textContent=ans[cur]?'已选 · 自动进入下一题':'选一项继续';
+    if(advTimer) clearTimeout(advTimer);
+    advTimer=setTimeout(()=>{ if(!advTimer) return; advTimer=null; next(); }, 420);
   }
 }
 function updateNav(){
